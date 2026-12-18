@@ -1,0 +1,38 @@
+﻿# Virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# Datasets (large, licensed - never commit)
+dataset/raw/*
+dataset/processed/*
+!dataset/raw/.gitkeep
+!dataset/processed/.gitkeep
+
+# Model weights (large) - share via GitHub Releases or Drive instead
+models/*.pth
+models/*.pt
+
+# Generated outputs and logs
+outputs/plots/*
+outputs/reports/*
+logs/*
+!outputs/plots/.gitkeep
+!outputs/reports/.gitkeep
+!logs/.gitkeep
+
+# Local database
+database/*.db
+database/*.sqlite3
+
+# OS files
+.DS_Store
+Thumbs.db

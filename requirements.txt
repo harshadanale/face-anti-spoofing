@@ -1,0 +1,31 @@
+# Face Anti-Spoofing - pinned for Python 3.12 (Windows)
+# NOTE: mediapipe installs opencv-contrib-python, which provides the `cv2` module.
+# Do NOT also install opencv-python (two cv2 packages conflict).
+
+# Core
+numpy==1.26.4
+opencv-contrib-python==4.10.0.84
+mediapipe==0.10.21
+Pillow==10.4.0
+
+# mediapipe 0.10.21 dependencies (pinned so pip does not pick versions that need numpy 2)
+jax==0.4.36
+jaxlib==0.4.36
+
+# Deep learning (default Windows wheels are CPU)
+torch==2.4.1
+torchvision==0.19.1
+
+# Metrics, data handling, visualisation
+scikit-learn==1.5.2
+pandas==2.2.3
+matplotlib==3.9.2
+tqdm==4.66.5
+
+# Web interface
+streamlit==1.39.0
+# Newer pyarrow releases refuse to run with numpy 1.x and break Streamlit charts/tables
+pyarrow==17.0.0
+
+# Testing
+pytest==8.3.3
