@@ -1,4 +1,4 @@
-﻿"""
+"""
 utils/diagnose_mediapipe.py
 Finds out which combination of libraries makes the MediaPipe face detector fail to start.
 Every scenario runs in its own fresh Python process. Run from the project root:

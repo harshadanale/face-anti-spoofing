@@ -10,6 +10,10 @@ Pages: Home dashboard | Live Camera | Image Test | History | Model Performance
 
 from __future__ import annotations
 
+# IMPORTANT (Windows): MediaPipe must be imported BEFORE pandas/pyarrow, otherwise its DLL fails to initialise
+# ("DLL load failed while importing _framework_bindings"). Keep this import first; a test guards the order.
+import detection.face_detection  # noqa: F401  (preloads MediaPipe)
+
 import json
 import time
 import uuid

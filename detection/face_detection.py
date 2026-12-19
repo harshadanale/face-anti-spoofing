@@ -9,6 +9,16 @@ import logging
 from dataclasses import dataclass
 from typing import List, Optional, Tuple
 
+# IMPORTANT (Windows): MediaPipe must be loaded BEFORE pandas/pyarrow. If pyarrow is loaded first, MediaPipe fails
+# with "DLL load failed while importing _framework_bindings". Importing it here, at module import time, keeps the
+# order safe as long as this module is imported before pandas (app.py does that first).
+try:
+    import mediapipe as mp
+    _MEDIAPIPE_ERROR: Optional[BaseException] = None
+except Exception as _error:  # noqa: BLE001 - reported when a detector is created
+    mp = None
+    _MEDIAPIPE_ERROR = _error
+
 import cv2
 import numpy as np
 
@@ -44,8 +54,13 @@ class FaceDetector:
         model_selection: int = settings.FACE_MODEL_SELECTION,
         min_confidence: float = settings.MIN_DETECTION_CONFIDENCE,
     ) -> None:
+        if mp is None:
+            hint = ""
+            if "DLL" in str(_MEDIAPIPE_ERROR):
+                hint = (" (a DLL error usually means pandas/pyarrow were loaded before MediaPipe, or the "
+                        "Microsoft Visual C++ runtime is outdated: see the README troubleshooting table)")
+            raise RuntimeError(f"Could not load MediaPipe: {_MEDIAPIPE_ERROR}{hint}") from _MEDIAPIPE_ERROR
         try:
-            import mediapipe as mp  # imported here so a missing install gives a clear error
             self._detector = mp.solutions.face_detection.FaceDetection(
                 model_selection=model_selection,
                 min_detection_confidence=min_confidence,

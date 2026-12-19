@@ -190,6 +190,7 @@ Add your own screenshots to `assets/screenshots/` after running the app, then th
 | Dark first frames / "no face" | Normal for the first second; the camera class discards warm-up frames |
 | `No trained model found` | Run `python -m training.train` first |
 | `pyarrow requires NumPy 2.0` | `pip install pyarrow==17.0.0` |
+| `DLL load failed while importing _framework_bindings` (MediaPipe) | MediaPipe must load before pandas/pyarrow: `app.py` and `detection/face_detection.py` already do this, so keep those imports first. Also update the Microsoft Visual C++ runtime (`winget install -e --id Microsoft.VCRedist.2015+.x64`). Diagnose with `python -m utils.diagnose_mediapipe` |
 | `pip` cannot find a package version | Use Python 3.10-3.12 (64-bit); not 3.13 or newer |
 | Poor accuracy | Almost always too little data: collect more people, lighting and attack types |
 
